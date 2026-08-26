@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#003366"
+  >
+
+  <meta
+    name="description"
+    content="Schülerrapport für 10–15-jährige"
+  >
+
+  <title>Schülerrapport</title>
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #003366;
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      background: #003366;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 18px;
+      margin-top: 25px;
+    }
+
+    .hinweis {
+      background: #fff8dc;
+      border: 1px solid #e0c97f;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .status {
+      background: #eaf4ff;
+      border: 1px solid #9ec5e8;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    .status.offline {
+      background: #fff8dc;
+      border-color: #e0c97f;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: #003366;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #00509e;
+    }
+
+    button:active {
+      background: #002244;
+    }
+
+    .button-danger {
+      background: #8b0000;
+    }
+
+    .button-danger:hover {
+      background: #b00000;
+    }
+
+    .kleiner-hinweis {
+      font-size: 13px;
+      color: #666;
+      margin-top: 7px;
+      line-height: 1.4;
+    }
+
+    .install-button {
+      display: none;
+      background: #16803c;
+    }
+
+    .install-button:hover {
+      background: #126b32;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Schülerrapport</h1>
+
+  <div id="status" class="status">
+    Anwendung wird geladen ...
+  </div>
+
+  <button
+    type="button"
+    id="installButton"
+    class="install-button"
+  >
+    App installieren
+  </button>
+
+  <div class="hinweis">
+- Schülerrapport für 10 – 15-jährige
+- Infos: Gekoweisung 09.02.02
+  </div>
+
+
+  <!-- BESCHULDIGTE PERSON -->
+
+  <h2>Beschuldigte Person</h2>
+
+  <div class="field">
+    <label for="beschName">Name:</label>
+    <input
+      type="text"
+      id="beschName"
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="field">
+    <label for="beschVorname">Vorname:</label>
+    <input
+      type="text"
+      id="beschVorname"
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="field">
+    <label for="gebDatum">Geb. Datum:</label>
+    <input
+      type="text"
+      id="gebDatum"
+      placeholder="z.B. 01.01.2010"
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="field">
+    <label for="beschAdresse">Adresse:</label>
+    <input
+      type="text"
+      id="beschAdresse"
+      autocomplete="off"
+    >
+  </div>
+
+
+  <!-- SCHULE -->
+
+  <h2>Schulpflichtig in</h2>
+
+  <div class="field">
+    <label for="schulhaus">Ort / Schulhaus:</label>
+    <input
+      type="text"
+      id="schulhaus"
+      autocomplete="off"
+    >
+  </div>
+
+
+  <!-- GESETZLICHE VERTRETUNG -->
+
+  <h2>Gesetzliche Vertretung</h2>
+
+  <div class="field">
+    <label for="gesetzName">Name:</label>
+    <input
+      type="text"
+      id="gesetzName"
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="field">
+    <label for="gesetzVorname">Vorname:</label>
+    <input
+      type="text"
+      id="gesetzVorname"
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="field">
+    <label for="telefon">Telefonnummer:</label>
+    <input
+      type="tel"
+      id="telefon"
+      autocomplete="off"
+    >
+  </div>
+
+
+  <!-- FAHRZEUG -->
+
+  <h2>Fahrzeug</h2>
+
+  <div class="field">
+    <label for="fahrzeugMarke">Marke:</label>
+    <input
+      type="text"
+      id="fahrzeugMarke"
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="field">
+    <label for="kontrollschild">Kontrollschild:</label>
+    <input
+      type="text"
+      id="kontrollschild"
+      autocomplete="off"
+    >
+  </div>
+
+
+  <!-- STANDORT -->
+
+  <h2>Standort</h2>
+
+  <div class="field">
+
+    <label for="standort">
+      Koordinaten / aktuelle Adresse:
+    </label>
+
+    <textarea
+      id="standort"
+      readonly
+      placeholder="Noch keinen Standort ermittelt."
+    ></textarea>
+
+    <div class="kleiner-hinweis">
+      Die Standortbestimmung erfolgt direkt auf dem Gerät.
+      Die Koordinaten werden nicht an einen externen
+      Geocoding-Dienst übermittelt.
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    onclick="standortErmitteln()"
+  >
+    Standort ermitteln
+  </button>
+
+
+  <!-- WIDERHANDLUNGEN -->
+
+  <h2>Widerhandlungen</h2>
+
+  <div class="field">
+
+    <label for="funktion">
+      Funktion:
+    </label>
+
+    <select id="funktion">
+
+      <option value="">
+        Bitte auswählen
+      </option>
+
+      <option value="Lenker">
+        Lenker
+      </option>
+
+      <option value="Mitfahrer">
+        Mitfahrer
+      </option>
+
+    </select>
+
+  </div>
+
+  <div class="field">
+
+    <label for="widerhandlungen">
+      Widerhandlungen:
+    </label>
+
+    <textarea
+      id="widerhandlungen"
+      placeholder="Widerhandlungen eingeben..."
+    ></textarea>
+
+  </div>
+
+
+  <!-- BUTTONS -->
+
+  <button
+    type="button"
+    onclick="emailVersenden()"
+  >
+    E-Mail versenden
+  </button>
+
+  <button
+    type="button"
+    class="button-danger"
+    onclick="formularLoeschen()"
+  >
+    Formular löschen
+  </button>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   SERVICE WORKER
+   ========================================================= */
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", async () => {
+
+    try {
+
+      await navigator.serviceWorker.register(
+        "./service-worker.js"
+      );
+
+      console.log(
+        "Service Worker erfolgreich registriert."
+      );
+
+    } catch (error) {
+
+      console.error(
+        "Service Worker konnte nicht registriert werden:",
+        error
+      );
+
+    }
+
+  });
+
+}
+
+
+/* =========================================================
+   ONLINE / OFFLINE STATUS
+   ========================================================= */
+
+function statusAktualisieren() {
+
+  const status =
+    document.getElementById("status");
+
+  if (navigator.onLine) {
+
+    status.textContent =
+      "Online – Formulardaten werden nicht auf dem Server gespeichert.";
+
+    status.classList.remove("offline");
+
+  } else {
+
+    status.textContent =
+      "Offline – die App kann weiterhin verwendet werden.";
+
+    status.classList.add("offline");
+
+  }
+
+}
+
+window.addEventListener(
+  "online",
+  statusAktualisieren
+);
+
+window.addEventListener(
+  "offline",
+  statusAktualisieren
+);
+
+statusAktualisieren();
+
+
+/* =========================================================
+   STANDORT ERMITTELN
+   ========================================================= */
+
+function standortErmitteln() {
+
+  if (!navigator.geolocation) {
+
+    alert(
+      "Die Standortbestimmung wird von diesem Gerät nicht unterstützt."
+    );
+
+    return;
+  }
+
+
+  const feld =
+    document.getElementById("standort");
+
+  feld.value =
+    "Standort wird ermittelt ...";
+
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position) {
+
+      const lat =
+        position.coords.latitude;
+
+      const lon =
+        position.coords.longitude;
+
+      const genauigkeit =
+        position.coords.accuracy;
+
+
+      let text =
+        "Koordinaten:\n" +
+        lat.toFixed(6) +
+        ", " +
+        lon.toFixed(6);
+
+
+      if (genauigkeit) {
+
+        text +=
+          "\n\nGenauigkeit: ca. " +
+          Math.round(genauigkeit) +
+          " m";
+
+      }
+
+
+      feld.value = text;
+
+    },
+
+    function(error) {
+
+      let meldung =
+        "Standort konnte nicht ermittelt werden.";
+
+
+      switch (error.code) {
+
+        case error.PERMISSION_DENIED:
+
+          meldung =
+            "Die Standortberechtigung wurde verweigert.";
+
+          break;
+
+
+        case error.POSITION_UNAVAILABLE:
+
+          meldung =
+            "Der Standort ist momentan nicht verfügbar.";
+
+          break;
+
+
+        case error.TIMEOUT:
+
+          meldung =
+            "Die Standortbestimmung hat zu lange gedauert.";
+
+          break;
+
+      }
+
+
+      feld.value = "";
+
+      alert(meldung);
+
+    },
+
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   E-MAIL ERSTELLEN
+   ========================================================= */
+
+function emailVersenden() {
+
+  const betreff =
+    "Schülerrapport";
+
+
+  const nachricht = `
+Beschuldigte Person
+
+Name: ${document.getElementById("beschName").value}
+Vorname: ${document.getElementById("beschVorname").value}
+Geb. Datum: ${document.getElementById("gebDatum").value}
+Adresse: ${document.getElementById("beschAdresse").value}
+
+Schulpflichtig in
+
+Ort / Schulhaus: ${document.getElementById("schulhaus").value}
+
+Gesetzliche Vertretung
+
+Name: ${document.getElementById("gesetzName").value}
+Vorname: ${document.getElementById("gesetzVorname").value}
+Telefonnummer: ${document.getElementById("telefon").value}
+
+Fahrzeug
+
+Marke: ${document.getElementById("fahrzeugMarke").value}
+Kontrollschild: ${document.getElementById("kontrollschild").value}
+
+Standort
+
+${document.getElementById("standort").value}
+
+Widerhandlungen
+
+Funktion: ${document.getElementById("funktion").value}
+
+${document.getElementById("widerhandlungen").value}
+`.trim();
+
+
+  const mailtoLink =
+    "mailto:marco.wueest@lu.ch" +
+    "?subject=" +
+    encodeURIComponent(betreff) +
+    "&body=" +
+    encodeURIComponent(nachricht);
+
+
+  window.location.href =
+    mailtoLink;
+
+}
+
+
+/* =========================================================
+   FORMULAR LÖSCHEN
+   ========================================================= */
+
+function formularLoeschen() {
+
+  const bestaetigung =
+    confirm(
+      "Möchten Sie wirklich alle eingegebenen Daten löschen?"
+    );
+
+
+  if (!bestaetigung) {
+    return;
+  }
+
+
+  document
+    .querySelectorAll(
+      "input, textarea, select"
+    )
+    .forEach(element => {
+
+      element.value = "";
+
+    });
+
+
+  alert(
+    "Das Formular wurde gelöscht."
+  );
+
+}
+
+
+/* =========================================================
+   PWA INSTALLATION
+   ========================================================= */
+
+let installPrompt = null;
+
+const installButton =
+  document.getElementById(
+    "installButton"
+  );
+
+
+window.addEventListener(
+  "beforeinstallprompt",
+  event => {
+
+    event.preventDefault();
+
+    installPrompt = event;
+
+    installButton.style.display =
+      "block";
+
+  }
+);
+
+
+installButton.addEventListener(
+  "click",
+  async () => {
+
+    if (!installPrompt) {
+      return;
+    }
+
+
+    installPrompt.prompt();
+
+
+    const result =
+      await installPrompt.userChoice;
+
+
+    console.log(
+      "Installation:",
+      result.outcome
+    );
+
+
+    installPrompt = null;
+
+    installButton.style.display =
+      "none";
+
+  }
+);
+
+
+window.addEventListener(
+  "appinstalled",
+  () => {
+
+    installPrompt = null;
+
+    installButton.style.display =
+      "none";
+
+    console.log(
+      "Schülerrapport wurde installiert."
+    );
+
+  }
+);
+
+</script>
+
+</body>
+</html>
